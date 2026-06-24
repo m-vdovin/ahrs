@@ -337,6 +337,8 @@ I + \frac{\cos|\Delta \phi_k| - 1}{|\Delta \phi_k|^2} \cdot \Delta \Phi_k
 \cdot \frac{\Delta \phi}{\Delta t}.
 $$
 
+---
+
 # Accelerometer Modelling
 
 The basic equation is the following:
