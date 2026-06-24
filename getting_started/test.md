@@ -178,7 +178,19 @@ $$
 Now consider the transformation from the body frame to the inertial frame ($I$):
 
 $$
-C_B^I = C_N^I \cdot C_B^N.
+C_B^I = C_N^I \cdot C_B^N,
+$$
+
+where
+
+$$
+C_N^I = (C_I^N)^T, \quad
+C_I^N=
+\begin{bmatrix}
+-\sin\varphi\cdot\cos\Lambda & -\sin\Lambda\cdot\sin\varphi & \cos\varphi \\
+-\sin\Lambda & \cos\Lambda & 0 \\
+-\cos\Lambda\cdot\cos\varphi & -\sin\Lambda\cdot\cos\varphi & -\sin\varphi
+\end{bmatrix}, \quad \Lambda = \lambda + \Omega_E \cdot t
 $$
 
 Differentiating:
@@ -240,7 +252,10 @@ $$
 Thus, the angular velocity vector expressed in the body frame is
 
 $$
-\omega_B = (C_B^N)^{-1} \cdot (s_N + \omega_N) + \omega_B^{B \to N}.
+\begin{aligned}
+\omega_B &= (C_B^N)^{-1} \cdot (s_N + \omega_N) + \omega_B^{B \to N} \\ 
+&= (C_B^N)^T \cdot (s_N + \omega_N) + \omega_B^{B \to N}.
+\end{aligned}
 $$
 
 ---
@@ -284,7 +299,10 @@ $$
 and correspondingly,
 
 $$
-\omega_k = (\Delta B_k)^{-1} \cdot \omega_{k-1} + \Delta \omega_k,
+\begin{aligned}
+\omega_k &= (\Delta B_k)^{-1} \cdot \omega_{k-1} + \Delta \omega_k \\
+&= (\Delta B_k)^T \cdot \omega_{k-1} + \Delta \omega_k,,
+\end{aligned}
 $$
 
 with
@@ -317,4 +335,14 @@ I + \frac{\cos|\Delta \phi_k| - 1}{|\Delta \phi_k|^2} \cdot \Delta \Phi_k
 + \frac{|\Delta \phi_k| - \sin|\Delta \phi_k|}{|\Delta \phi_k|^3} \cdot \Delta \Phi_k^2
 \right\}
 \cdot \frac{\Delta \phi}{\Delta t}.
+$$
+
+# Accelerometer Modelling
+
+The basic equation is the following:
+
+$$
+\begin{aligned}
+\dot w_B = (C_B^N)^T \cdot \left\{((2 \cdot S_N + \Omega_N) \cdot v_N + \dot v_N) - (g_{m,N}(r^A) - S_N^2 \cdot r_N^B) \right\} + (\Omega_B^2 + \dot\Omega_B) \cdot p_A.
+\end{aligned}
 $$
